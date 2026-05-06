@@ -1,0 +1,26 @@
+{
+  "name": "preuas2",
+  "version": "1.0.0",
+  "description": "CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure. More information can be found at the [official site](https://codeigniter.com).",
+  "license": "ISC",
+  "author": "",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "tailwind:build": "tailwindcss -i ./public/tailwind.css -o ./public/output.css",
+    "tailwind:watch": "tailwindcss -i ./public/tailwind.css -o ./public/output.css --watch",
+    "db:reset": "php spark migrate:refresh --seed",
+    "build": "npm run tailwind:build && npm run db:reset",
+    "start": "php spark serve",
+    "dev": "concurrently \"npm run tailwind:watch\" \"npm run start\""
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.2.4",
+    "tailwindcss": "^4.2.4"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
